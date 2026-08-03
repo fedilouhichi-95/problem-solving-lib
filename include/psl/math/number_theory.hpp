@@ -41,6 +41,26 @@ template <typename T>
 }
 
 /**
+ * @brief Computes (a * b) % mod without overflow.
+ * @param a First factor (assumed reduced modulo mod).
+ * @param b Second factor (assumed reduced modulo mod).
+ * @param mod Modulo value.
+ * @return (a * b) % mod.
+ * @note Uses the compiler's 128-bit extension when available (GCC/Clang) and
+ *       falls back to a plain 64-bit multiply otherwise (MSVC). The fallback
+ *       is exact as long as mod <= ~3e9, which covers standard CP moduli such
+ *       as MOD (1e9+7) and MOD2 (998244353).
+ * @complexity O(1)
+ */
+[[nodiscard]] inline long long mul_mod(long long a, long long b, long long mod) {
+#if defined(__SIZEOF_INT128__)
+    return static_cast<long long>((static_cast<__int128>(a) * b) % mod);
+#else
+    return (a * b) % mod;
+#endif
+}
+
+/**
  * @brief Computes (base^exp) % mod in logarithmic time.
  * @param base Base integer.
  * @param exp Non-negative exponent.
@@ -59,9 +79,9 @@ template <typename T>
 
     while (exp > 0) {
         if (exp & 1) {
-            res = static_cast<long long>((static_cast<__int128>(res) * base) % mod);
+            res = mul_mod(res, base, mod);
         }
-        base = static_cast<long long>((static_cast<__int128>(base) * base) % mod);
+        base = mul_mod(base, base, mod);
         exp >>= 1;
     }
     return res;

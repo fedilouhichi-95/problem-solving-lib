@@ -21,5 +21,11 @@ add_executable(psl_tests
 
 target_link_libraries(psl_tests PRIVATE psl::psl Catch2::Catch2WithMain)
 
+if(MSVC)
+    target_compile_options(psl_tests PRIVATE /W4 /WX)
+else()
+    target_compile_options(psl_tests PRIVATE -Wall -Wextra -Werror)
+endif()
+
 include(Catch)
 catch_discover_tests(psl_tests)

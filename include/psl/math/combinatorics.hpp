@@ -33,11 +33,11 @@ public:
         }
         fact_[0] = 1;
         for (int i = 1; i <= max_n; ++i) {
-            fact_[i] = static_cast<long long>((static_cast<__int128>(fact_[i - 1]) * i) % mod_);
+            fact_[i] = mul_mod(fact_[i - 1], i, mod_);
         }
         inv_fact_[max_n] = mod_inverse(fact_[max_n], mod_);
         for (int i = max_n - 1; i >= 0; --i) {
-            inv_fact_[i] = static_cast<long long>((static_cast<__int128>(inv_fact_[i + 1]) * (i + 1)) % mod_);
+            inv_fact_[i] = mul_mod(inv_fact_[i + 1], i + 1, mod_);
         }
     }
 
@@ -53,8 +53,8 @@ public:
             return 0;
         }
         long long num = fact_[n];
-        long long den = static_cast<long long>((static_cast<__int128>(inv_fact_[r]) * inv_fact_[n - r]) % mod_);
-        return static_cast<long long>((static_cast<__int128>(num) * den) % mod_);
+        long long den = mul_mod(inv_fact_[r], inv_fact_[n - r], mod_);
+        return mul_mod(num, den, mod_);
     }
 
     /**
@@ -68,7 +68,7 @@ public:
         if (r < 0 || r > n || n > max_n_) {
             return 0;
         }
-        return static_cast<long long>((static_cast<__int128>(fact_[n]) * inv_fact_[n - r]) % mod_);
+        return mul_mod(fact_[n], inv_fact_[n - r], mod_);
     }
 
     /**

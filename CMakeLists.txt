@@ -25,6 +25,12 @@ target_compile_features(psl
         cxx_std_17
 )
 
+if(MSVC)
+    target_compile_options(psl INTERFACE /W4 /WX)
+else()
+    target_compile_options(psl INTERFACE -Wall -Wextra -Werror)
+endif()
+
 # Subdirectories conditional inclusion
 if(BUILD_TESTS)
     enable_testing()
