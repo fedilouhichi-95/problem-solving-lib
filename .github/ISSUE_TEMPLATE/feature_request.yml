@@ -1,0 +1,29 @@
+name: ✨ Proposition de fonctionnalité
+description: Proposer un nouvel algorithme, une nouvelle structure de données ou une amélioration
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Quel problème cette fonctionnalité résout-elle ?
+      description: Ex. "Il n'y a pas de structure pour calculer le LCA en O(log n)..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: api
+    attributes:
+      label: API proposée
+      description: À quoi ressemblerait l'utilisation de cette fonctionnalité ?
+      render: cpp
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives envisagées
+      description: Existe-t-il déjà un contournement possible avec les modules actuels de psl ?
+    validations:
+      required: false

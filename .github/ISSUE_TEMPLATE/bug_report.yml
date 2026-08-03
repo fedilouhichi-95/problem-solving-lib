@@ -1,0 +1,45 @@
+name: 🐛 Rapport de bug
+description: Signaler un comportement incorrect dans psl
+title: "[Bug] "
+labels: ["bug", "triage"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description du bug
+      description: Que se passe-t-il ? Que devrait-il se passer ?
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: Code minimal de reproduction
+      description: Un extrait C++ minimal qui reproduit le problème
+      render: cpp
+    validations:
+      required: true
+
+  - type: input
+    id: module
+    attributes:
+      label: Module concerné
+      placeholder: "ex : data_structures/segment_tree.hpp"
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit de psl
+      placeholder: "ex : v0.2.0 ou hash de commit"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Compilateur / OS / standard C++
+      placeholder: "ex : g++ 13.2, Ubuntu 24.04, -std=c++17"
+    validations:
+      required: true
