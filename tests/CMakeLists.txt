@@ -17,6 +17,9 @@ add_executable(psl_tests
     test_mst.cpp
     test_math.cpp
     test_string.cpp
+    test_io.cpp
+    test_master.cpp
+    test_property.cpp
 )
 
 target_link_libraries(psl_tests PRIVATE psl::psl Catch2::Catch2WithMain)
