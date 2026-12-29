@@ -5,11 +5,11 @@
  * @brief Suffix array construction via doubling and LCP array via Kasai's algorithm.
  */
 
+#include <algorithm>
+#include <cstddef>
+#include <stdexcept>
 #include <string>
 #include <vector>
-#include <algorithm>
-#include <stdexcept>
-#include <cstddef>
 
 namespace psl {
 
@@ -29,7 +29,8 @@ namespace psl {
     std::vector<int> tmp(static_cast<std::size_t>(n));
     for (int i = 0; i < n; ++i) {
         sa[static_cast<std::size_t>(i)] = i;
-        rank[static_cast<std::size_t>(i)] = static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
+        rank[static_cast<std::size_t>(i)] =
+            static_cast<unsigned char>(s[static_cast<std::size_t>(i)]);
     }
 
     int classes = 0;
@@ -73,7 +74,8 @@ namespace psl {
 
         std::vector<int> count(static_cast<std::size_t>(classes), 0);
         for (int i = 0; i < n; ++i) {
-            ++count[static_cast<std::size_t>(rank[static_cast<std::size_t>(sa2[static_cast<std::size_t>(i)])])];
+            ++count[static_cast<std::size_t>(
+                rank[static_cast<std::size_t>(sa2[static_cast<std::size_t>(i)])])];
         }
         for (int i = 1; i < classes; ++i) {
             count[static_cast<std::size_t>(i)] += count[static_cast<std::size_t>(i - 1)];

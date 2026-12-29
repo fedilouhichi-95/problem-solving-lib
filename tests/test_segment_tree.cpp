@@ -1,10 +1,10 @@
-#include <catch2/catch_test_macros.hpp>
-#include <psl/data_structures/segment_tree.hpp>
-#include <vector>
 #include <algorithm>
+#include <catch2/catch_test_macros.hpp>
 #include <limits>
-#include <string>
+#include <psl/data_structures/segment_tree.hpp>
 #include <stdexcept>
+#include <string>
+#include <vector>
 
 struct SumMerge {
     int operator()(int a, int b) const { return a + b; }
@@ -41,7 +41,8 @@ TEST_CASE("SegmentTree Range Minimum Query", "[data_structures][segment_tree]") 
     REQUIRE(st.query(2, 5) == 8);
 }
 
-TEST_CASE("SegmentTree handles empty and single-element inputs", "[data_structures][segment_tree]") {
+TEST_CASE("SegmentTree handles empty and single-element inputs",
+          "[data_structures][segment_tree]") {
     std::vector<int> empty;
     psl::SegmentTree<int, SumMerge> from_empty(empty, 0);
     REQUIRE(from_empty.size() == 0);

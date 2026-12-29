@@ -5,12 +5,12 @@
  * @brief Dinic's maximum flow algorithm with minimum cut extraction.
  */
 
-#include <vector>
-#include <queue>
 #include <algorithm>
-#include <limits>
-#include <stdexcept>
 #include <cstddef>
+#include <limits>
+#include <queue>
+#include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -19,7 +19,7 @@ namespace psl {
  * @brief Computes maximum flow and minimum cut in directed capacitated networks.
  */
 class Dinic {
-public:
+  public:
     using Cap = long long;
 
     /**
@@ -117,11 +117,9 @@ public:
      * @brief Returns the number of vertices.
      * @complexity O(1)
      */
-    [[nodiscard]] int size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] int size() const noexcept { return n_; }
 
-private:
+  private:
     struct Edge {
         int to;
         int rev;

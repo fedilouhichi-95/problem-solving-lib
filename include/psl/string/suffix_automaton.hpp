@@ -2,14 +2,15 @@
 
 /**
  * @file suffix_automaton.hpp
- * @brief Suffix Automaton for substring membership, occurrence counting and distinct substring counts.
+ * @brief Suffix Automaton for substring membership, occurrence counting and distinct substring
+ * counts.
  */
 
-#include <string>
-#include <vector>
-#include <map>
 #include <algorithm>
 #include <cstddef>
+#include <map>
+#include <string>
+#include <vector>
 
 namespace psl {
 
@@ -18,7 +19,7 @@ namespace psl {
  * @brief Builds a suffix automaton for a string in O(n log |Σ|) time using ordered transitions.
  */
 class SuffixAutomaton {
-public:
+  public:
     /**
      * @brief Builds the suffix automaton of s.
      * @param s Input string.
@@ -38,9 +39,7 @@ public:
      * @brief Checks whether pattern is a substring of the built string.
      * @complexity O(|pattern| log |Σ|)
      */
-    [[nodiscard]] bool contains(const std::string& pattern) const {
-        return walk(pattern) != -1;
-    }
+    [[nodiscard]] bool contains(const std::string& pattern) const { return walk(pattern) != -1; }
 
     /**
      * @brief Counts (possibly overlapping) occurrences of pattern in the built string.
@@ -66,7 +65,8 @@ public:
         long long total = 0;
         for (std::size_t i = 1; i < states_.size(); ++i) {
             const int link = states_[i].link;
-            total += static_cast<long long>(states_[i].len - states_[static_cast<std::size_t>(link)].len);
+            total += static_cast<long long>(states_[i].len -
+                                            states_[static_cast<std::size_t>(link)].len);
         }
         return total;
     }
@@ -98,7 +98,7 @@ public:
         return best;
     }
 
-private:
+  private:
     struct State {
         int len{0};
         int link{-1};
@@ -109,13 +109,13 @@ private:
     void extend(char c) {
         const int cur = static_cast<int>(states_.size());
         states_.push_back(State{});
-        states_[static_cast<std::size_t>(cur)].len = states_[static_cast<std::size_t>(last_)].len + 1;
+        states_[static_cast<std::size_t>(cur)].len =
+            states_[static_cast<std::size_t>(last_)].len + 1;
         states_[static_cast<std::size_t>(cur)].occurrences = 1;
 
         int p = last_;
-        while (p != -1 &&
-               states_[static_cast<std::size_t>(p)].next.find(c) ==
-                   states_[static_cast<std::size_t>(p)].next.end()) {
+        while (p != -1 && states_[static_cast<std::size_t>(p)].next.find(c) ==
+                              states_[static_cast<std::size_t>(p)].next.end()) {
             states_[static_cast<std::size_t>(p)].next[c] = cur;
             p = states_[static_cast<std::size_t>(p)].link;
         }

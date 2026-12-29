@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <psl/data_structures/fenwick_tree.hpp>
-#include <vector>
 #include <stdexcept>
+#include <vector>
 
 TEST_CASE("FenwickTree prefix sum and range sum", "[data_structures][fenwick_tree]") {
     std::vector<long long> data = {10, 20, 30, 40, 50};

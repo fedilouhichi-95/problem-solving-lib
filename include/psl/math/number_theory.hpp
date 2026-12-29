@@ -2,15 +2,16 @@
 
 /**
  * @file number_theory.hpp
- * @brief Number theory functions including GCD, LCM, fast modular exponentiation, prime sieve, prime factorization, and modular inverse.
+ * @brief Number theory functions including GCD, LCM, fast modular exponentiation, prime sieve,
+ * prime factorization, and modular inverse.
  */
 
-#include <psl/utils/constants.hpp>
-#include <numeric>
-#include <vector>
-#include <utility>
 #include <cstddef>
+#include <numeric>
+#include <psl/utils/constants.hpp>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 namespace psl {
 
@@ -26,8 +27,7 @@ __extension__ using psl_int128 = __int128;
  * @return Greatest common divisor of a and b.
  * @complexity O(log min(a, b))
  */
-template <typename T>
-[[nodiscard]] constexpr T gcd(T a, T b) noexcept {
+template <typename T> [[nodiscard]] constexpr T gcd(T a, T b) noexcept {
     return std::gcd(a, b);
 }
 
@@ -39,8 +39,7 @@ template <typename T>
  * @return Least common multiple of a and b.
  * @complexity O(log min(a, b))
  */
-template <typename T>
-[[nodiscard]] constexpr T lcm(T a, T b) noexcept {
+template <typename T> [[nodiscard]] constexpr T lcm(T a, T b) noexcept {
     return std::lcm(a, b);
 }
 
@@ -62,9 +61,11 @@ template <typename T>
         throw std::invalid_argument("mul_mod - Modulo must be positive");
     }
     a %= mod;
-    if (a < 0) a += mod;
+    if (a < 0)
+        a += mod;
     b %= mod;
-    if (b < 0) b += mod;
+    if (b < 0)
+        b += mod;
 #if defined(__SIZEOF_INT128__) && !defined(PSL_NO_INT128)
     return static_cast<long long>((static_cast<psl_int128>(a) * b) % mod);
 #else
@@ -101,7 +102,8 @@ template <typename T>
     }
     long long res = 1 % mod;
     base %= mod;
-    if (base < 0) base += mod;
+    if (base < 0)
+        base += mod;
 
     while (exp > 0) {
         if (exp & 1) {
@@ -120,10 +122,12 @@ template <typename T>
  * @complexity O(n log log n)
  */
 [[nodiscard]] inline std::vector<bool> sieve_of_eratosthenes(int n) {
-    if (n < 0) return {};
+    if (n < 0)
+        return {};
     std::vector<bool> is_prime(static_cast<std::size_t>(n) + 1, true);
     is_prime[0] = false;
-    if (n >= 1) is_prime[1] = false;
+    if (n >= 1)
+        is_prime[1] = false;
 
     for (int p = 2; p <= n / p; ++p) {
         if (is_prime[static_cast<std::size_t>(p)]) {
@@ -143,7 +147,8 @@ template <typename T>
  */
 [[nodiscard]] inline std::vector<std::pair<long long, int>> prime_factorization(long long n) {
     std::vector<std::pair<long long, int>> factors;
-    if (n <= 1) return factors;
+    if (n <= 1)
+        return factors;
 
     if (n % 2 == 0) {
         int count = 0;
@@ -170,7 +175,8 @@ template <typename T>
 }
 
 /**
- * @brief Computes modular multiplicative inverse of a modulo prime mod using Fermat's Little Theorem.
+ * @brief Computes modular multiplicative inverse of a modulo prime mod using Fermat's Little
+ * Theorem.
  * @param a Number to invert.
  * @param mod Prime modulo (default MOD = 1,000,000,007).
  * @return Inverse of a modulo mod, i.e., (a^(mod-2)) % mod.

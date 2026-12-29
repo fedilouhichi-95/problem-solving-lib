@@ -1,5 +1,5 @@
-#include <psl/psl.hpp>
 #include <iostream>
+#include <psl/psl.hpp>
 
 int main() {
     psl::fast_io();

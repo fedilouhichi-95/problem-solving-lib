@@ -18,16 +18,17 @@
  * // matches contains starting 0-based indices of pattern occurrences in text.
  */
 
+#include <cstddef>
 #include <string>
 #include <vector>
-#include <cstddef>
 
 namespace psl {
 
 /**
  * @brief Computes the KMP prefix function (pi array) for a string.
  * @param s Input string.
- * @return Vector pi of size s.length(), where pi[i] is the length of the longest proper prefix of s[0..i] that is also a suffix of s[0..i].
+ * @return Vector pi of size s.length(), where pi[i] is the length of the longest proper prefix of
+ * s[0..i] that is also a suffix of s[0..i].
  * @complexity O(N) where N = s.length().
  */
 [[nodiscard]] inline std::vector<int> kmp_prefix_function(const std::string& s) {
@@ -53,7 +54,8 @@ namespace psl {
  * @return Vector of starting 0-based indices where pattern appears in text.
  * @complexity O(N + M) where N = text.length(), M = pattern.length().
  */
-[[nodiscard]] inline std::vector<int> kmp_search(const std::string& text, const std::string& pattern) {
+[[nodiscard]] inline std::vector<int> kmp_search(const std::string& text,
+                                                 const std::string& pattern) {
     if (pattern.empty() || text.length() < pattern.length()) {
         return {};
     }

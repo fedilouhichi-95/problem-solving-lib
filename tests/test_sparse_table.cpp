@@ -1,8 +1,8 @@
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
 #include <psl/data_structures/sparse_table.hpp>
-#include <vector>
-#include <algorithm>
 #include <stdexcept>
+#include <vector>
 
 struct MinFunctor {
     int operator()(int a, int b) const { return std::min(a, b); }

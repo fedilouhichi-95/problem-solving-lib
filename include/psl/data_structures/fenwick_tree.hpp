@@ -5,9 +5,9 @@
  * @brief Binary Indexed Tree (Fenwick Tree) implementation for point updates and prefix sums.
  */
 
-#include <vector>
 #include <cstddef>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -16,14 +16,13 @@ namespace psl {
  * @brief 0-indexed Fenwick Tree (Binary Indexed Tree) operating on 64-bit integers.
  */
 class FenwickTree {
-public:
+  public:
     /**
      * @brief Constructs an empty FenwickTree of size n (all elements initialized to 0).
      * @param n Size of the array.
      * @complexity O(n)
      */
-    explicit FenwickTree(std::size_t n)
-        : n_(n), tree_(n + 1, 0) {}
+    explicit FenwickTree(std::size_t n) : n_(n), tree_(n + 1, 0) {}
 
     /**
      * @brief Constructs a FenwickTree from an initial vector in O(n) time.
@@ -101,11 +100,9 @@ public:
      * @return Number of elements.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
-private:
+  private:
     std::size_t n_;
     std::vector<long long> tree_;
 };

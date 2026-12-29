@@ -5,12 +5,12 @@
  * @brief All-pairs shortest paths with Floyd-Warshall and path reconstruction.
  */
 
-#include <psl/utils/constants.hpp>
-#include <vector>
-#include <optional>
-#include <limits>
-#include <stdexcept>
 #include <cstddef>
+#include <limits>
+#include <optional>
+#include <psl/utils/constants.hpp>
+#include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -71,7 +71,8 @@ struct FloydWarshallResult {
         if (from < 0 || from >= n || to < 0 || to >= n) {
             throw std::out_of_range("FloydWarshallResult::path - Vertex index out of bounds");
         }
-        if (has_negative_cycle() || dist[static_cast<std::size_t>(from)][static_cast<std::size_t>(to)] == psl::INF) {
+        if (has_negative_cycle() ||
+            dist[static_cast<std::size_t>(from)][static_cast<std::size_t>(to)] == psl::INF) {
             return std::nullopt;
         }
         if (from == to) {
@@ -112,12 +113,14 @@ struct FloydWarshallResult {
 /**
  * @brief Computes all-pairs shortest paths using Floyd-Warshall.
  * @param weight Square adjacency matrix. psl::INF (or any value >= psl::INF) means no edge.
- *               The diagonal is initialized to min(0, weight[i][i]) so negative self-loops are detected.
+ *               The diagonal is initialized to min(0, weight[i][i]) so negative self-loops are
+ * detected.
  * @return Distance and next-hop matrices plus path helpers.
  * @throws std::invalid_argument If weight is not a square matrix.
  * @complexity O(n^3) time, O(n^2) memory.
  */
-[[nodiscard]] inline FloydWarshallResult floyd_warshall(const std::vector<std::vector<long long>>& weight) {
+[[nodiscard]] inline FloydWarshallResult
+floyd_warshall(const std::vector<std::vector<long long>>& weight) {
     const std::size_t n = weight.size();
     for (const auto& row : weight) {
         if (row.size() != n) {

@@ -1,7 +1,7 @@
-#include <psl/psl.hpp>
 #include <chrono>
 #include <cstdint>
 #include <iostream>
+#include <psl/psl.hpp>
 #include <string>
 #include <vector>
 
@@ -15,8 +15,10 @@ template <typename Fn>
 void run_benchmark(const std::string& name, const std::string& size, Fn&& fn) {
     const auto start = Clock::now();
     fn();
-    const auto elapsed = std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - start).count();
-    std::cout << name << " | " << size << " | " << (static_cast<double>(elapsed) / 1000.0) << " ms\n";
+    const auto elapsed =
+        std::chrono::duration_cast<std::chrono::microseconds>(Clock::now() - start).count();
+    std::cout << name << " | " << size << " | " << (static_cast<double>(elapsed) / 1000.0)
+              << " ms\n";
 }
 
 } // namespace
@@ -52,7 +54,8 @@ int main() {
         auto primes = psl::sieve_of_eratosthenes(10'000'000);
         long long count = 0;
         for (bool is_prime : primes) {
-            if (is_prime) ++count;
+            if (is_prime)
+                ++count;
         }
         bench_sink = count;
     });

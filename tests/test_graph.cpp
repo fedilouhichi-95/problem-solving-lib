@@ -1,11 +1,11 @@
 #include <catch2/catch_test_macros.hpp>
+#include <limits>
 #include <psl/graph/bfs_dfs.hpp>
 #include <psl/graph/dijkstra.hpp>
 #include <psl/graph/topo_sort.hpp>
-#include <vector>
-#include <limits>
-#include <stdexcept>
 #include <psl/utils/constants.hpp>
+#include <stdexcept>
+#include <vector>
 
 TEST_CASE("BFS and DFS traversal", "[graph]") {
     // 0 -> 1 -> 2

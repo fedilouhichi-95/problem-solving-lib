@@ -1,13 +1,13 @@
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
+#include <functional>
+#include <limits>
 #include <psl/data_structures/fenwick_tree.hpp>
 #include <psl/data_structures/segment_tree.hpp>
 #include <psl/data_structures/sparse_table.hpp>
 #include <psl/graph/dijkstra.hpp>
 #include <psl/string/kmp.hpp>
 #include <psl/utils/constants.hpp>
-#include <algorithm>
-#include <functional>
-#include <limits>
 #include <queue>
 #include <random>
 #include <string>
@@ -16,8 +16,8 @@
 
 namespace {
 
-long long brute_reference_dijkstra(
-    const std::vector<std::vector<std::pair<int, long long>>>& adj, int source) {
+long long brute_reference_dijkstra(const std::vector<std::vector<std::pair<int, long long>>>& adj,
+                                   int source) {
     const int n = static_cast<int>(adj.size());
     std::vector<long long> dist(static_cast<std::size_t>(n), psl::INF);
     std::vector<bool> used(static_cast<std::size_t>(n), false);
@@ -26,7 +26,8 @@ long long brute_reference_dijkstra(
         int u = -1;
         for (int i = 0; i < n; ++i) {
             if (!used[static_cast<std::size_t>(i)] &&
-                (u == -1 || dist[static_cast<std::size_t>(i)] < dist[static_cast<std::size_t>(u)])) {
+                (u == -1 ||
+                 dist[static_cast<std::size_t>(i)] < dist[static_cast<std::size_t>(u)])) {
                 u = i;
             }
         }
@@ -72,11 +73,13 @@ TEST_CASE("Property tests for data structures", "[property]") {
         psl::FenwickTree bit(values);
         for (int i = 0; i < n; ++i) {
             long long expected = 0;
-            for (int j = 0; j <= i; ++j) expected += values[static_cast<std::size_t>(j)];
+            for (int j = 0; j <= i; ++j)
+                expected += values[static_cast<std::size_t>(j)];
             REQUIRE(bit.prefix_sum(i) == expected);
             for (int l = 0; l <= i; ++l) {
                 long long range = 0;
-                for (int j = l; j <= i; ++j) range += values[static_cast<std::size_t>(j)];
+                for (int j = l; j <= i; ++j)
+                    range += values[static_cast<std::size_t>(j)];
                 REQUIRE(bit.range_sum(l, i + 1) == range);
             }
         }
@@ -85,15 +88,15 @@ TEST_CASE("Property tests for data structures", "[property]") {
             long long delta = value_dist(rng);
             values[static_cast<std::size_t>(idx)] += delta;
             bit.update(idx, delta);
-            REQUIRE(bit.prefix_sum(n - 1) ==
-                    std::accumulate(values.begin(), values.end(), 0LL));
+            REQUIRE(bit.prefix_sum(n - 1) == std::accumulate(values.begin(), values.end(), 0LL));
         }
 
         psl::SegmentTree<long long> sum_tree(values, 0);
         for (int l = 0; l <= n; ++l) {
             for (int r = l; r <= n; ++r) {
                 long long expected = 0;
-                for (int i = l; i < r; ++i) expected += values[static_cast<std::size_t>(i)];
+                for (int i = l; i < r; ++i)
+                    expected += values[static_cast<std::size_t>(i)];
                 REQUIRE(sum_tree.query(l, r) == expected);
             }
         }
@@ -102,8 +105,7 @@ TEST_CASE("Property tests for data structures", "[property]") {
             long long nv = value_dist(rng);
             values[static_cast<std::size_t>(idx)] = nv;
             sum_tree.update(idx, nv);
-            REQUIRE(sum_tree.query(0, n) ==
-                    std::accumulate(values.begin(), values.end(), 0LL));
+            REQUIRE(sum_tree.query(0, n) == std::accumulate(values.begin(), values.end(), 0LL));
         }
 
         if (n > 0) {
@@ -144,11 +146,12 @@ TEST_CASE("Property tests for Dijkstra and KMP", "[property]") {
             for (int i = 0; i < n; ++i) {
                 if (!used[static_cast<std::size_t>(i)] &&
                     (u == -1 || expected[static_cast<std::size_t>(i)] <
-                                   expected[static_cast<std::size_t>(u)])) {
+                                    expected[static_cast<std::size_t>(u)])) {
                     u = i;
                 }
             }
-            if (u == -1 || expected[static_cast<std::size_t>(u)] == psl::INF) break;
+            if (u == -1 || expected[static_cast<std::size_t>(u)] == psl::INF)
+                break;
             used[static_cast<std::size_t>(u)] = true;
             for (const auto& [v, w] : adj[static_cast<std::size_t>(u)]) {
                 if (expected[static_cast<std::size_t>(u)] + w <
@@ -169,8 +172,10 @@ TEST_CASE("Property tests for Dijkstra and KMP", "[property]") {
         const int m = (iter * 7) % 6;
         std::string text;
         std::string pattern;
-        for (int i = 0; i < n; ++i) text.push_back(static_cast<char>('a' + char_dist(rng)));
-        for (int i = 0; i < m; ++i) pattern.push_back(static_cast<char>('a' + char_dist(rng)));
+        for (int i = 0; i < n; ++i)
+            text.push_back(static_cast<char>('a' + char_dist(rng)));
+        for (int i = 0; i < m; ++i)
+            pattern.push_back(static_cast<char>('a' + char_dist(rng)));
         REQUIRE(psl::kmp_search(text, pattern) == brute_kmp(text, pattern));
     }
 }

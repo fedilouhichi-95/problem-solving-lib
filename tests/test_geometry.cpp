@@ -1,6 +1,6 @@
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
 #include <psl/geometry/geometry.hpp>
-#include <algorithm>
 #include <random>
 #include <vector>
 
@@ -17,9 +17,7 @@ TEST_CASE("Geometry basic operations and convex hull", "[geometry]") {
     REQUIRE(psl::orientation(psl::Point{0, 0}, psl::Point{1, 0}, psl::Point{2, 0}) == 0);
     REQUIRE(psl::orientation(psl::Point{0, 0}, psl::Point{0, 1}, psl::Point{1, 0}) == -1);
 
-    std::vector<psl::Point> square = {
-        {1, 1}, {0, 0}, {1, 0}, {0, 1}, {0, 0}, {0, 1}
-    };
+    std::vector<psl::Point> square = {{1, 1}, {0, 0}, {1, 0}, {0, 1}, {0, 0}, {0, 1}};
     auto hull = psl::convex_hull(square);
     REQUIRE(hull == std::vector<psl::Point>{{0, 0}, {1, 0}, {1, 1}, {0, 1}});
     REQUIRE(psl::polygon_area2(hull) == 2);
@@ -39,8 +37,8 @@ TEST_CASE("Convex hull properties on random points", "[geometry][property]") {
         const int n = 1 + (iter % 25);
         std::vector<psl::Point> points;
         for (int i = 0; i < n; ++i) {
-            points.push_back({static_cast<long long>(rng() % 11) - 5,
-                              static_cast<long long>(rng() % 11) - 5});
+            points.push_back(
+                {static_cast<long long>(rng() % 11) - 5, static_cast<long long>(rng() % 11) - 5});
         }
         auto hull = psl::convex_hull(points);
         REQUIRE_FALSE(hull.empty());

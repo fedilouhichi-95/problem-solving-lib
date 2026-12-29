@@ -5,11 +5,11 @@
  * @brief Minimum Spanning Tree (MST) algorithms using Kruskal's algorithm and UnionFind.
  */
 
-#include <psl/data_structures/union_find.hpp>
-#include <vector>
 #include <algorithm>
 #include <cstddef>
+#include <psl/data_structures/union_find.hpp>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -25,9 +25,7 @@ struct Edge {
     /**
      * @brief Less-than operator for sorting edges by weight ascending.
      */
-    bool operator<(const Edge& other) const {
-        return weight < other.weight;
-    }
+    bool operator<(const Edge& other) const { return weight < other.weight; }
 };
 
 /**

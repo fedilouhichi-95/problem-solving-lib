@@ -13,7 +13,8 @@
  * std::vector<int> data = {1, 2, 3, 4, 5};
  * psl::SegmentTree<int, SumMerge> sum_st(data, 0); // 0 is identity element for addition
  * sum_st.update(2, 10); // data[2] becomes 10 -> {1, 2, 10, 4, 5}
- * int sum = sum_st.query(1, 4); // Sum over half-open range [1, 4) -> indices 1, 2, 3 -> returns 2 + 10 + 4 = 16
+ * int sum = sum_st.query(1, 4); // Sum over half-open range [1, 4) -> indices 1, 2, 3 -> returns 2
+ * + 10 + 4 = 16
  *
  * // 2. Range Minimum Query (RMQ):
  * struct MinMerge {
@@ -22,14 +23,15 @@
  * int inf = std::numeric_limits<int>::max();
  * psl::SegmentTree<int, MinMerge> min_st(data, inf);
  * min_st.update(1, -5);
- * int min_val = min_st.query(0, 3); // Min over half-open range [0, 3) -> indices 0, 1, 2 -> returns -5
+ * int min_val = min_st.query(0, 3); // Min over half-open range [0, 3) -> indices 0, 1, 2 ->
+ * returns -5
  */
 
-#include <vector>
+#include <algorithm>
 #include <cstddef>
 #include <functional>
-#include <algorithm>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -40,9 +42,8 @@ namespace psl {
  * @tparam T Type of data stored in the Segment Tree.
  * @tparam Merge Functor defining the binary merge operation on type T.
  */
-template <typename T, typename Merge = std::plus<T>>
-class SegmentTree {
-public:
+template <typename T, typename Merge = std::plus<T>> class SegmentTree {
+  public:
     /**
      * @brief Constructs a SegmentTree from a vector of initial data.
      * @param data Initial values array.
@@ -51,7 +52,8 @@ public:
      * @complexity O(n) where n = data.size().
      */
     explicit SegmentTree(const std::vector<T>& data, T identity, Merge merge_op = Merge())
-        : n_(data.size()), identity_(identity), merge_op_(merge_op), tree_(2 * data.size(), identity_) {
+        : n_(data.size()), identity_(identity), merge_op_(merge_op),
+          tree_(2 * data.size(), identity_) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[n_ + i] = data[i];
         }
@@ -127,11 +129,9 @@ public:
      * @return Number of elements.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
-private:
+  private:
     void build() {
         if (n_ == 0) {
             return;
@@ -148,11 +148,8 @@ private:
 };
 
 // Aliases courts pour la programmation compétitive
-template <typename T, typename Merge = std::plus<T>>
-using SegTree = SegmentTree<T, Merge>;
+template <typename T, typename Merge = std::plus<T>> using SegTree = SegmentTree<T, Merge>;
 
-template <typename T, typename Merge = std::plus<T>>
-using segtree = SegmentTree<T, Merge>;
+template <typename T, typename Merge = std::plus<T>> using segtree = SegmentTree<T, Merge>;
 
 } // namespace psl
-

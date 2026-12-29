@@ -1,6 +1,6 @@
+#include <algorithm>
 #include <catch2/catch_test_macros.hpp>
 #include <psl/graph/dinic.hpp>
-#include <algorithm>
 #include <queue>
 #include <random>
 #include <stdexcept>
@@ -8,11 +8,13 @@
 #include <vector>
 
 namespace {
-long long edmonds_karp(int n, const std::vector<std::tuple<int, int, long long>>& edges, int s, int t) {
+long long edmonds_karp(int n, const std::vector<std::tuple<int, int, long long>>& edges, int s,
+                       int t) {
     std::vector<std::vector<long long>> capacity(
         static_cast<std::size_t>(n), std::vector<long long>(static_cast<std::size_t>(n), 0));
     for (const auto& [u, v, cap] : edges) {
-        if (u != v) capacity[static_cast<std::size_t>(u)][static_cast<std::size_t>(v)] += cap;
+        if (u != v)
+            capacity[static_cast<std::size_t>(u)][static_cast<std::size_t>(v)] += cap;
     }
     long long flow = 0;
     while (true) {
@@ -31,7 +33,8 @@ long long edmonds_karp(int n, const std::vector<std::tuple<int, int, long long>>
                 }
             }
         }
-        if (parent[static_cast<std::size_t>(t)] == -1) break;
+        if (parent[static_cast<std::size_t>(t)] == -1)
+            break;
         long long add = std::numeric_limits<long long>::max();
         for (int v = t; v != s; v = parent[static_cast<std::size_t>(v)]) {
             int u = parent[static_cast<std::size_t>(v)];
@@ -51,10 +54,10 @@ long long edmonds_karp(int n, const std::vector<std::tuple<int, int, long long>>
 TEST_CASE("Dinic max-flow and min-cut", "[graph][flow]") {
     psl::Dinic dinic(6);
     const std::vector<std::tuple<int, int, long long>> edges = {
-        {0, 1, 16}, {0, 2, 13}, {1, 2, 10}, {2, 1, 4}, {1, 3, 12},
-        {3, 2, 9}, {2, 4, 14}, {4, 3, 7}, {3, 5, 20}, {4, 5, 4}
-    };
-    for (const auto& [u, v, c] : edges) dinic.add_edge(u, v, c);
+        {0, 1, 16}, {0, 2, 13}, {1, 2, 10}, {2, 1, 4},  {1, 3, 12},
+        {3, 2, 9},  {2, 4, 14}, {4, 3, 7},  {3, 5, 20}, {4, 5, 4}};
+    for (const auto& [u, v, c] : edges)
+        dinic.add_edge(u, v, c);
     REQUIRE(dinic.size() == 6);
     REQUIRE(dinic.max_flow(0, 5) == 23);
 
@@ -104,14 +107,16 @@ TEST_CASE("Dinic matches Edmonds-Karp on random graphs", "[graph][flow][property
         for (int e = 0; e < m; ++e) {
             int u = static_cast<int>(rng() % static_cast<unsigned>(n));
             int v = static_cast<int>(rng() % static_cast<unsigned>(n));
-            if (u == v) continue;
+            if (u == v)
+                continue;
             long long cap = static_cast<long long>(rng() % 11);
             edges.emplace_back(u, v, cap);
             dinic.add_edge(u, v, cap);
         }
         int s = static_cast<int>(rng() % static_cast<unsigned>(n));
         int t = static_cast<int>(rng() % static_cast<unsigned>(n));
-        if (s == t) t = (t + 1) % n;
+        if (s == t)
+            t = (t + 1) % n;
         REQUIRE(dinic.max_flow(s, t) == edmonds_karp(n, edges, s, t));
     }
 }

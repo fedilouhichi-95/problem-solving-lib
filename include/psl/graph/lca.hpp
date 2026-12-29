@@ -5,11 +5,11 @@
  * @brief Lowest Common Ancestor queries with binary lifting.
  */
 
-#include <vector>
-#include <queue>
-#include <cstddef>
-#include <stdexcept>
 #include <algorithm>
+#include <cstddef>
+#include <queue>
+#include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -21,7 +21,7 @@ namespace psl {
  * connected tree. Build complexity: O(n log n), memory O(n log n).
  */
 class LCA {
-public:
+  public:
     /**
      * @brief Builds binary-lifting tables for the given tree.
      * @param tree Adjacency list of an undirected tree.
@@ -48,7 +48,8 @@ public:
             q.pop();
             ++visited;
             for (int v : tree[static_cast<std::size_t>(u)]) {
-                if (v < 0 || static_cast<std::size_t>(v) >= tree.size() || depth_[static_cast<std::size_t>(v)] != -1) {
+                if (v < 0 || static_cast<std::size_t>(v) >= tree.size() ||
+                    depth_[static_cast<std::size_t>(v)] != -1) {
                     continue;
                 }
                 depth_[static_cast<std::size_t>(v)] = depth_[static_cast<std::size_t>(u)] + 1;
@@ -66,7 +67,8 @@ public:
             ++log_;
         }
 
-        up_.assign(static_cast<std::size_t>(log_), std::vector<int>(static_cast<std::size_t>(n_), root));
+        up_.assign(static_cast<std::size_t>(log_),
+                   std::vector<int>(static_cast<std::size_t>(n_), root));
         up_[0] = parent;
         for (int k = 1; k < log_; ++k) {
             for (int v = 0; v < n_; ++v) {
@@ -139,11 +141,11 @@ public:
      */
     [[nodiscard]] int distance(int u, int v) const {
         const int ancestor = query(u, v);
-        return depth_[static_cast<std::size_t>(u)] + depth_[static_cast<std::size_t>(v)]
-               - 2 * depth_[static_cast<std::size_t>(ancestor)];
+        return depth_[static_cast<std::size_t>(u)] + depth_[static_cast<std::size_t>(v)] -
+               2 * depth_[static_cast<std::size_t>(ancestor)];
     }
 
-private:
+  private:
     void check_vertex(int v) const {
         if (v < 0 || v >= n_) {
             throw std::out_of_range("LCA - Vertex index out of bounds");
@@ -151,9 +153,9 @@ private:
     }
 
     int lift(int v, int k) const {
-        for (int bit = 0; k > 0; ++bit, k >>= 1) {
+        for (int step = 0; k > 0; ++step, k >>= 1) {
             if (k & 1) {
-                v = up_[static_cast<std::size_t>(bit)][static_cast<std::size_t>(v)];
+                v = up_[static_cast<std::size_t>(step)][static_cast<std::size_t>(v)];
             }
         }
         return v;

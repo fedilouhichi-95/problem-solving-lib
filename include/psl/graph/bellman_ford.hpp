@@ -5,12 +5,12 @@
  * @brief Bellman-Ford shortest paths with negative edge and negative cycle detection.
  */
 
+#include <cstddef>
+#include <limits>
 #include <psl/graph/mst.hpp>
 #include <psl/utils/constants.hpp>
-#include <vector>
-#include <limits>
 #include <stdexcept>
-#include <cstddef>
+#include <vector>
 
 namespace psl {
 
@@ -19,8 +19,8 @@ namespace psl {
  * @brief Result of a Bellman-Ford run from a single source.
  */
 struct BellmanFordResult {
-    std::vector<long long> dist;  ///< Shortest distances; psl::INF if unreachable.
-    std::vector<int> parent;      ///< Predecessor in the shortest-path tree, -1 if none.
+    std::vector<long long> dist;    ///< Shortest distances; psl::INF if unreachable.
+    std::vector<int> parent;        ///< Predecessor in the shortest-path tree, -1 if none.
     bool has_negative_cycle{false}; ///< True if a negative cycle is reachable from source.
 };
 
@@ -74,10 +74,12 @@ inline bool bellman_ford_add(long long a, long long b, long long& out) {
  * @return Distances, predecessor tree and negative-cycle flag.
  * @throws std::invalid_argument If n < 0.
  * @throws std::out_of_range If source is outside [0, n).
- * @note Finite distances are kept strictly below psl::INF; very negative sums saturate at -psl::INF.
+ * @note Finite distances are kept strictly below psl::INF; very negative sums saturate at
+ * -psl::INF.
  * @complexity O(n * E)
  */
-[[nodiscard]] inline BellmanFordResult bellman_ford(int n, const std::vector<Edge>& edges, int source) {
+[[nodiscard]] inline BellmanFordResult bellman_ford(int n, const std::vector<Edge>& edges,
+                                                    int source) {
     if (n < 0) {
         throw std::invalid_argument("bellman_ford - Number of vertices must be non-negative");
     }

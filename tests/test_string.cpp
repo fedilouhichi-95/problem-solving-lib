@@ -1,8 +1,8 @@
 #include <catch2/catch_test_macros.hpp>
 #include <psl/string/kmp.hpp>
 #include <psl/string/z_function.hpp>
-#include <vector>
 #include <string>
+#include <vector>
 
 TEST_CASE("KMP search and prefix function", "[string][kmp]") {
     std::string text = "ababcabcabababd";

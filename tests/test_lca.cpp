@@ -7,8 +7,10 @@
 
 namespace {
 int naive_lca(int u, int v, const std::vector<int>& parent, const std::vector<int>& depth) {
-    while (depth[u] > depth[v]) u = parent[u];
-    while (depth[v] > depth[u]) v = parent[v];
+    while (depth[u] > depth[v])
+        u = parent[u];
+    while (depth[v] > depth[u])
+        v = parent[v];
     while (u != v) {
         u = parent[u];
         v = parent[v];
@@ -20,8 +22,16 @@ int naive_lca(int u, int v, const std::vector<int>& parent, const std::vector<in
 TEST_CASE("LCA basic queries and errors", "[graph][lca]") {
     // 0-1, 0-2, 1-3, 1-4, 2-5, 2-6
     std::vector<std::vector<int>> tree(7);
-    auto add = [&](int a, int b) { tree[a].push_back(b); tree[b].push_back(a); };
-    add(0, 1); add(0, 2); add(1, 3); add(1, 4); add(2, 5); add(2, 6);
+    auto add = [&](int a, int b) {
+        tree[a].push_back(b);
+        tree[b].push_back(a);
+    };
+    add(0, 1);
+    add(0, 2);
+    add(1, 3);
+    add(1, 4);
+    add(2, 5);
+    add(2, 6);
 
     psl::LCA lca(tree);
     REQUIRE(lca.depth(0) == 0);

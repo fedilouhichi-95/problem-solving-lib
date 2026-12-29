@@ -5,10 +5,10 @@
  * @brief Breadth-First Search (BFS) and Depth-First Search (DFS) graph traversal algorithms.
  */
 
-#include <vector>
-#include <queue>
 #include <cstddef>
+#include <queue>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 

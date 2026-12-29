@@ -5,13 +5,13 @@
  * @brief Dijkstra's shortest path algorithm for non-negative weighted graphs.
  */
 
-#include <psl/utils/constants.hpp>
-#include <vector>
-#include <queue>
-#include <utility>
-#include <functional>
-#include <stdexcept>
 #include <cstddef>
+#include <functional>
+#include <psl/utils/constants.hpp>
+#include <queue>
+#include <stdexcept>
+#include <utility>
+#include <vector>
 
 namespace psl {
 
@@ -25,10 +25,8 @@ namespace psl {
  * @note Finite distances are strictly less than psl::INF; neighbors outside [0, V) are ignored.
  * @complexity O((V + E) log V)
  */
-[[nodiscard]] inline std::vector<long long> dijkstra(
-    const std::vector<std::vector<std::pair<int, long long>>>& adj,
-    int source
-) {
+[[nodiscard]] inline std::vector<long long>
+dijkstra(const std::vector<std::vector<std::pair<int, long long>>>& adj, int source) {
     std::size_t n = adj.size();
     if (source < 0 || static_cast<std::size_t>(source) >= n) {
         throw std::out_of_range("dijkstra - Source index out of bounds");

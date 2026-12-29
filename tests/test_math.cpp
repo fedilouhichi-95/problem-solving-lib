@@ -1,10 +1,10 @@
 #include <catch2/catch_test_macros.hpp>
-#include <psl/math/number_theory.hpp>
-#include <psl/math/combinatorics.hpp>
-#include <vector>
-#include <utility>
 #include <climits>
+#include <psl/math/combinatorics.hpp>
+#include <psl/math/number_theory.hpp>
 #include <stdexcept>
+#include <utility>
+#include <vector>
 
 TEST_CASE("Number Theory functions", "[math][number_theory]") {
     REQUIRE(psl::gcd(12, 18) == 6);
@@ -14,7 +14,8 @@ TEST_CASE("Number Theory functions", "[math][number_theory]") {
     REQUIRE(psl::modpow(3, 4, 100) == 81);
 
     auto is_prime = psl::sieve_of_eratosthenes(10);
-    REQUIRE(is_prime == std::vector<bool>{false, false, true, true, false, true, false, true, false, false, false});
+    REQUIRE(is_prime == std::vector<bool>{false, false, true, true, false, true, false, true, false,
+                                          false, false});
 
     auto factors = psl::prime_factorization(60); // 2^2 * 3^1 * 5^1
     REQUIRE(factors.size() == 3);
@@ -87,7 +88,8 @@ TEST_CASE("Sieve and factorization edge cases", "[math][number_theory]") {
     auto primes_100 = psl::sieve_of_eratosthenes(100);
     long long count = 0;
     for (bool prime : primes_100) {
-        if (prime) ++count;
+        if (prime)
+            ++count;
     }
     REQUIRE(count == 25);
 
@@ -97,8 +99,7 @@ TEST_CASE("Sieve and factorization edge cases", "[math][number_theory]") {
     REQUIRE(psl::prime_factorization(97) == std::vector<std::pair<long long, int>>{{97, 1}});
     REQUIRE(psl::prime_factorization(360) ==
             std::vector<std::pair<long long, int>>{{2, 3}, {3, 2}, {5, 1}});
-    REQUIRE(psl::prime_factorization(1LL << 40) ==
-            std::vector<std::pair<long long, int>>{{2, 40}});
+    REQUIRE(psl::prime_factorization(1LL << 40) == std::vector<std::pair<long long, int>>{{2, 40}});
     REQUIRE(psl::prime_factorization(1'000'000'007LL) ==
             std::vector<std::pair<long long, int>>{{1'000'000'007LL, 1}});
 }

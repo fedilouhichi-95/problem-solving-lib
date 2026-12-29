@@ -1,7 +1,7 @@
 #include <catch2/catch_test_macros.hpp>
+#include <cstddef>
 #include <psl/data_structures/union_find.hpp>
 #include <stdexcept>
-#include <cstddef>
 
 TEST_CASE("UnionFind basic operations", "[data_structures][union_find]") {
     psl::UnionFind dsu(5);

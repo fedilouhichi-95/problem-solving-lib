@@ -5,9 +5,9 @@
  * @brief 2D integer geometry primitives and Andrew's convex hull.
  */
 
-#include <vector>
 #include <algorithm>
 #include <cstddef>
+#include <vector>
 
 namespace psl {
 
@@ -131,7 +131,8 @@ inline int orientation(const Point& o, const Point& a, const Point& b) {
 /**
  * @brief Returns twice the signed area of a polygon via the shoelace sum.
  * @param poly Polygon vertices in order.
- * @return Twice the signed area (positive for counter-clockwise orientation); 0 for fewer than 3 points.
+ * @return Twice the signed area (positive for counter-clockwise orientation); 0 for fewer than 3
+ * points.
  * @complexity O(n)
  */
 [[nodiscard]] inline long long polygon_area2(const std::vector<Point>& poly) {

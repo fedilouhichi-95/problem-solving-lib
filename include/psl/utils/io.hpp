@@ -5,11 +5,11 @@
  * @brief Fast I/O helpers and stream insertion operators for standard C++ containers.
  */
 
-#include <iostream>
-#include <vector>
-#include <utility>
-#include <map>
 #include <cstddef>
+#include <iostream>
+#include <map>
+#include <utility>
+#include <vector>
 
 namespace psl {
 
@@ -37,8 +37,7 @@ std::ostream& operator<<(std::ostream& os, const std::pair<A, B>& p) {
  * @brief Streams a vector as `[a, b, c]`.
  * @complexity O(n)
  */
-template <typename T>
-std::ostream& operator<<(std::ostream& os, const std::vector<T>& v) {
+template <typename T> std::ostream& operator<<(std::ostream& os, const std::vector<T>& v) {
     os << '[';
     for (std::size_t i = 0; i < v.size(); ++i) {
         os << v[i];

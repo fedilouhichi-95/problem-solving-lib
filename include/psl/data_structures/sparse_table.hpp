@@ -2,7 +2,8 @@
 
 /**
  * @file sparse_table.hpp
- * @brief Sparse Table implementation for static range queries with idempotent functions (e.g. min, max, gcd).
+ * @brief Sparse Table implementation for static range queries with idempotent functions (e.g. min,
+ * max, gcd).
  *
  * @example Usage example (Range Minimum Query):
  *
@@ -12,13 +13,14 @@
  *
  * std::vector<int> data = {3, 1, 4, 1, 5, 9, 2, 6};
  * psl::SparseTable<int, MinMerge> st(data);
- * int min_val = st.query(2, 6); // Min over half-open range [2, 6) -> indices 2, 3, 4, 5 -> returns 1
+ * int min_val = st.query(2, 6); // Min over half-open range [2, 6) -> indices 2, 3, 4, 5 -> returns
+ * 1
  */
 
-#include <vector>
-#include <cstddef>
 #include <algorithm>
+#include <cstddef>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -26,11 +28,8 @@ namespace psl {
  * @struct DefaultMin
  * @brief Default merge functor performing std::min for SparseTable.
  */
-template <typename T>
-struct DefaultMin {
-    constexpr T operator()(const T& a, const T& b) const {
-        return std::min(a, b);
-    }
+template <typename T> struct DefaultMin {
+    constexpr T operator()(const T& a, const T& b) const { return std::min(a, b); }
 };
 
 /**
@@ -40,9 +39,8 @@ struct DefaultMin {
  * @tparam T Element type.
  * @tparam Merge Idempotent binary operation (e.g. min, max, gcd). Must satisfy Merge(x, x) = x.
  */
-template <typename T, typename Merge = DefaultMin<T>>
-class SparseTable {
-public:
+template <typename T, typename Merge = DefaultMin<T>> class SparseTable {
+  public:
     /**
      * @brief Constructs a SparseTable from a vector of data in O(n log n) time.
      * @param data Input array.
@@ -51,7 +49,8 @@ public:
      */
     explicit SparseTable(const std::vector<T>& data, Merge merge_op = Merge())
         : n_(data.size()), merge_op_(merge_op) {
-        if (n_ == 0) return;
+        if (n_ == 0)
+            return;
 
         log_table_.resize(n_ + 1);
         log_table_[1] = 0;
@@ -77,7 +76,8 @@ public:
      * @param r Right bound (exclusive, 0-based).
      * @return Aggregated result of merge_op over elements data[l] ... data[r - 1].
      * @throws std::out_of_range If l < 0, r > n, or l >= r.
-     * @note Range [l, r) is semi-open (index l included, index r excluded). The operator Merge MUST be idempotent.
+     * @note Range [l, r) is semi-open (index l included, index r excluded). The operator Merge MUST
+     * be idempotent.
      * @complexity O(1)
      */
     [[nodiscard]] T query(int l, int r) const {
@@ -94,11 +94,9 @@ public:
      * @return Number of elements.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
-private:
+  private:
     std::size_t n_{0};
     Merge merge_op_;
     std::vector<std::size_t> log_table_;
@@ -106,7 +104,6 @@ private:
 };
 
 // Aliases courts pour la programmation compétitive
-template <typename T, typename Merge = DefaultMin<T>>
-using sparse_table = SparseTable<T, Merge>;
+template <typename T, typename Merge = DefaultMin<T>> using sparse_table = SparseTable<T, Merge>;
 
 } // namespace psl
