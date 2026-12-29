@@ -2,28 +2,188 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
+    branches: [main]
+
+permissions:
+  contents: read
 
 jobs:
   build_and_test:
-    name: Build & Test (${{ matrix.os }})
+    name: Build & Test (${{ matrix.os }}, ${{ matrix.compiler }}, ${{ matrix.build_type }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-
+        include:
+          - { os: ubuntu-latest, compiler: gcc, cc: gcc, cxx: g++, build_type: Debug }
+          - { os: ubuntu-latest, compiler: gcc, cc: gcc, cxx: g++, build_type: Release }
+          - { os: ubuntu-latest, compiler: clang, cc: clang, cxx: clang++, build_type: Release }
+          - { os: macos-latest, compiler: appleclang, cc: clang, cxx: clang++, build_type: Release }
+          - { os: windows-latest, compiler: msvc, cc: "", cxx: "", build_type: Release }
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configure CMake
-        run: cmake -B build -S . -DBUILD_TESTS=ON -DCMAKE_BUILD_TYPE=Release
+      - name: Cache Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-${{ matrix.compiler }}-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
 
-      - name: Build project and tests
-        run: cmake --build build --config Release
+      - name: Configure CMake (Unix)
+        if: runner.os != 'Windows'
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cxx }}
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+          -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -DBUILD_BENCHMARKS=ON
+
+      - name: Configure CMake (Windows)
+        if: runner.os == 'Windows'
+        run: >
+          cmake -S . -B build
+          -DBUILD_TESTS=ON -DBUILD_EXAMPLES=ON -DBUILD_BENCHMARKS=ON
+
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build_type }} --parallel
 
       - name: Run CTest
-        run: ctest --test-dir build --build-config Release --output-on-failure
+        run: ctest --test-dir build --build-config ${{ matrix.build_type }} --output-on-failure
+
+  sanitizers:
+    name: ASan + UBSan (Ubuntu, Debug)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-asan-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
+
+      - name: Configure CMake
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Debug
+          -DBUILD_TESTS=ON
+          -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer"
+          -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run tests under sanitizers
+        env:
+          ASAN_OPTIONS: detect_leaks=1
+          UBSAN_OPTIONS: print_stacktrace=1:halt_on_error=1
+        run: ctest --test-dir build --output-on-failure
+
+  no_int128:
+    name: Portable mul_mod fallback (no __int128)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-no-int128-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
+
+      - name: Configure CMake
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTS=ON -DPSL_TEST_NO_INT128=ON
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+  format:
+    name: clang-format 18.1.8
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: pip install clang-format==18.1.8
+
+      - name: Check formatting
+        run: |
+          files=$(find include tests examples benchmarks -name '*.?pp' | sort)
+          clang-format --dry-run --Werror $files
+
+  install_consumer:
+    name: Install, find_package & pkg-config
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install pkg-config
+        run: sudo apt-get update && sudo apt-get install -y pkg-config
+
+      - name: Configure and build psl
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTS=OFF
+
+      - name: Install psl
+        run: cmake --install build --prefix "$RUNNER_TEMP/psl-install"
+
+      - name: Build and run consumer
+        run: |
+          cmake -S tests/package-test -B "$RUNNER_TEMP/psl-consumer" \
+            -DCMAKE_PREFIX_PATH="$RUNNER_TEMP/psl-install"
+          cmake --build "$RUNNER_TEMP/psl-consumer"
+          "$RUNNER_TEMP/psl-consumer/consumer"
+
+      - name: Check pkg-config metadata
+        run: |
+          version=$(PKG_CONFIG_PATH="$RUNNER_TEMP/psl-install/lib/pkgconfig" pkg-config --modversion psl)
+          test "$version" = "0.2.0"
+
+  coverage:
+    name: Coverage (gcovr)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cache Catch2
+        uses: actions/cache@v4
+        with:
+          path: build/_deps
+          key: ${{ runner.os }}-coverage-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
+
+      - name: Configure CMake
+        run: >
+          cmake -S . -B build
+          -DCMAKE_BUILD_TYPE=Debug
+          -DBUILD_TESTS=ON
+          -DCMAKE_CXX_FLAGS="--coverage -O0"
+          -DCMAKE_EXE_LINKER_FLAGS="--coverage"
+
+      - name: Build
+        run: cmake --build build --parallel
+
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+
+      - name: Generate coverage report
+        run: |
+          pip install gcovr
+          gcovr --root . --exclude build/_deps --exclude tests --xml-pretty -o coverage.xml
+          gcovr --root . --exclude build/_deps --exclude tests
+
+      - name: Upload coverage artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
