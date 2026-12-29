@@ -53,7 +53,7 @@ template <typename T, typename Merge = std::plus<T>> class SegmentTree {
      */
     explicit SegmentTree(const std::vector<T>& data, T identity, Merge merge_op = Merge())
         : n_(data.size()), identity_(identity), merge_op_(merge_op),
-          tree_(2 * data.size(), identity_) {
+          tree_(2 * data.size() + kPadding, identity_) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[n_ + i] = data[i];
         }
@@ -69,7 +69,7 @@ template <typename T, typename Merge = std::plus<T>> class SegmentTree {
      * @complexity O(n)
      */
     SegmentTree(std::size_t n, T identity, const T& initial_value = T{}, Merge merge_op = Merge())
-        : n_(n), identity_(identity), merge_op_(merge_op), tree_(2 * n, initial_value) {
+        : n_(n), identity_(identity), merge_op_(merge_op), tree_(2 * n + kPadding, initial_value) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[n_ + i] = initial_value;
         }
@@ -133,6 +133,10 @@ template <typename T, typename Merge = std::plus<T>> class SegmentTree {
     [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
   private:
+    // Padding keeps GCC 15's -Warray-bounds analysis from reporting a false positive on
+    // tree_.at(right - 1) when the tree is inlined for a single-element input.
+    static constexpr std::size_t kPadding = 2;
+
     void build() {
         if (n_ == 0) {
             return;
