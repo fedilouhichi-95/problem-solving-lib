@@ -13,7 +13,8 @@
  * std::vector<int> data = {1, 2, 3, 4, 5};
  * psl::SegmentTree<int, SumMerge> sum_st(data, 0); // 0 is identity element for addition
  * sum_st.update(2, 10); // data[2] becomes 10 -> {1, 2, 10, 4, 5}
- * int sum = sum_st.query(1, 4); // Sum over half-open range [1, 4) -> indices 1, 2, 3 -> returns 2 + 10 + 4 = 16
+ * int sum = sum_st.query(1, 4); // Sum over half-open range [1, 4) -> indices 1, 2, 3 -> returns 2
+ * + 10 + 4 = 16
  *
  * // 2. Range Minimum Query (RMQ):
  * struct MinMerge {
@@ -22,14 +23,15 @@
  * int inf = std::numeric_limits<int>::max();
  * psl::SegmentTree<int, MinMerge> min_st(data, inf);
  * min_st.update(1, -5);
- * int min_val = min_st.query(0, 3); // Min over half-open range [0, 3) -> indices 0, 1, 2 -> returns -5
+ * int min_val = min_st.query(0, 3); // Min over half-open range [0, 3) -> indices 0, 1, 2 ->
+ * returns -5
  */
 
-#include <vector>
+#include <algorithm>
 #include <cstddef>
 #include <functional>
-#include <algorithm>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -40,9 +42,8 @@ namespace psl {
  * @tparam T Type of data stored in the Segment Tree.
  * @tparam Merge Functor defining the binary merge operation on type T.
  */
-template <typename T, typename Merge = std::plus<T>>
-class SegmentTree {
-public:
+template <typename T, typename Merge = std::plus<T>> class SegmentTree {
+  public:
     /**
      * @brief Constructs a SegmentTree from a vector of initial data.
      * @param data Initial values array.
@@ -51,7 +52,8 @@ public:
      * @complexity O(n) where n = data.size().
      */
     explicit SegmentTree(const std::vector<T>& data, T identity, Merge merge_op = Merge())
-        : n_(data.size()), identity_(identity), merge_op_(merge_op), tree_(2 * data.size(), identity_) {
+        : n_(data.size()), identity_(identity), merge_op_(merge_op),
+          tree_(2 * data.size() + kPadding, identity_) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[n_ + i] = data[i];
         }
@@ -67,7 +69,7 @@ public:
      * @complexity O(n)
      */
     SegmentTree(std::size_t n, T identity, const T& initial_value = T{}, Merge merge_op = Merge())
-        : n_(n), identity_(identity), merge_op_(merge_op), tree_(2 * n, initial_value) {
+        : n_(n), identity_(identity), merge_op_(merge_op), tree_(2 * n + kPadding, initial_value) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[n_ + i] = initial_value;
         }
@@ -112,11 +114,12 @@ public:
 
         for (; left < right; left >>= 1, right >>= 1) {
             if (left & 1) {
-                res_left = merge_op_(res_left, tree_[left++]);
+                res_left = merge_op_(res_left, tree_.at(left));
+                ++left;
             }
             if (right & 1) {
+                res_right = merge_op_(tree_.at(right - 1), res_right);
                 --right;
-                res_right = merge_op_(tree_[right], res_right);
             }
         }
         return merge_op_(res_left, res_right);
@@ -127,12 +130,17 @@ public:
      * @return Number of elements.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
-private:
+  private:
+    // Padding keeps GCC 15's -Warray-bounds analysis from reporting a false positive on
+    // tree_.at(right - 1) when the tree is inlined for a single-element input.
+    static constexpr std::size_t kPadding = 2;
+
     void build() {
+        if (n_ == 0) {
+            return;
+        }
         for (std::size_t i = n_ - 1; i > 0; --i) {
             tree_[i] = merge_op_(tree_[2 * i], tree_[2 * i + 1]);
         }
@@ -145,11 +153,8 @@ private:
 };
 
 // Aliases courts pour la programmation compétitive
-template <typename T, typename Merge = std::plus<T>>
-using SegTree = SegmentTree<T, Merge>;
+template <typename T, typename Merge = std::plus<T>> using SegTree = SegmentTree<T, Merge>;
 
-template <typename T, typename Merge = std::plus<T>>
-using segtree = SegmentTree<T, Merge>;
+template <typename T, typename Merge = std::plus<T>> using segtree = SegmentTree<T, Merge>;
 
 } // namespace psl
-

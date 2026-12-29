@@ -2,7 +2,7 @@
 
 # Project settings
 PROJECT_NAME           = "PSL - Problem Solving Library"
-PROJECT_NUMBER         = 0.1.0
+PROJECT_NUMBER         = 0.2.0
 PROJECT_BRIEF          = "Header-only C++17 library for competitive programming and technical interviews"
 OUTPUT_DIRECTORY       = docs/
 CREATE_SUBDIRS         = NO
@@ -21,7 +21,7 @@ HIDE_UNDOC_CLASSES     = NO
 HIDE_FRIEND_COMPOUNDS  = NO
 
 # Input settings
-INPUT                  = include/
+INPUT                  = include/ README.md
 INPUT_ENCODING         = UTF-8
 FILE_PATTERNS          = *.hpp \
                          *.h
@@ -51,3 +51,5 @@ MACRO_EXPANSION        = YES
 EXPAND_ONLY_PREDEF     = NO
 SEARCH_INCLUDES        = YES
 INCLUDE_PATH           = include/
+
+USE_MDFILE_AS_MAINPAGE = README.md

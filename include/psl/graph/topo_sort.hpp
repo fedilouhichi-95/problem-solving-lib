@@ -5,20 +5,23 @@
  * @brief Topological Sort for Directed Acyclic Graphs (DAG) using Kahn's algorithm (BFS).
  */
 
-#include <vector>
-#include <queue>
-#include <optional>
 #include <cstddef>
+#include <optional>
+#include <queue>
+#include <vector>
 
 namespace psl {
 
 /**
  * @brief Computes a topological sorting of a Directed Acyclic Graph (DAG) using Kahn's algorithm.
  * @param adj Adjacency list where adj[u] contains the outgoing neighbors of vertex u.
- * @return std::optional<std::vector<int>> with vertex ordering, or std::nullopt if a cycle is detected.
+ * @return std::optional<std::vector<int>> with vertex ordering, or std::nullopt if a cycle is
+ * detected.
+ * @note Neighbors outside [0, V) are ignored.
  * @complexity O(V + E)
  */
-[[nodiscard]] inline std::optional<std::vector<int>> topo_sort(const std::vector<std::vector<int>>& adj) {
+[[nodiscard]] inline std::optional<std::vector<int>>
+topo_sort(const std::vector<std::vector<int>>& adj) {
     std::size_t n = adj.size();
     std::vector<int> in_degree(n, 0);
 

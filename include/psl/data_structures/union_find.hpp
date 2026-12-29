@@ -1,9 +1,9 @@
 #pragma once
 
-#include <vector>
-#include <numeric>
 #include <cstddef>
+#include <numeric>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -14,14 +14,13 @@ namespace psl {
  * Maintains a partition of a set of n elements into disjoint sets.
  */
 class UnionFind {
-public:
+  public:
     /**
      * @brief Constructs a UnionFind structure with n elements (labeled 0 to n - 1).
      * @param n Number of elements.
      * @complexity O(n)
      */
-    explicit UnionFind(std::size_t n)
-        : parent_(n), sz_(n, 1), num_components_(n) {
+    explicit UnionFind(std::size_t n) : parent_(n), sz_(n, 1), num_components_(n) {
         std::iota(parent_.begin(), parent_.end(), 0);
     }
 
@@ -46,7 +45,8 @@ public:
      * @brief Unites the set containing element x with the set containing element y (union by size).
      * @param x Element index (0-based).
      * @param y Element index (0-based).
-     * @return True if x and y were in different sets and have been merged; false if already in the same set.
+     * @return True if x and y were in different sets and have been merged; false if already in the
+     * same set.
      * @complexity Amortized O(α(n)) where α is the inverse Ackermann function.
      */
     bool unite(int x, int y) {
@@ -71,9 +71,7 @@ public:
      * @return True if x and y are in the same set, false otherwise.
      * @complexity Amortized O(α(n)) where α is the inverse Ackermann function.
      */
-    [[nodiscard]] bool connected(int x, int y) {
-        return find(x) == find(y);
-    }
+    [[nodiscard]] bool connected(int x, int y) { return find(x) == find(y); }
 
     /**
      * @brief Returns the size of the set containing element x.
@@ -81,20 +79,16 @@ public:
      * @return Number of elements in the set containing x.
      * @complexity Amortized O(α(n)) where α is the inverse Ackermann function.
      */
-    [[nodiscard]] int size(int x) {
-        return sz_[find(x)];
-    }
+    [[nodiscard]] int size(int x) { return sz_[find(x)]; }
 
     /**
      * @brief Returns the current total number of disjoint sets (connected components).
      * @return Number of disjoint components.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t components() const noexcept {
-        return num_components_;
-    }
+    [[nodiscard]] std::size_t components() const noexcept { return num_components_; }
 
-private:
+  private:
     std::vector<int> parent_;
     std::vector<int> sz_;
     std::size_t num_components_;
@@ -105,4 +99,3 @@ using DSU = UnionFind;
 using dsu = UnionFind;
 
 } // namespace psl
-

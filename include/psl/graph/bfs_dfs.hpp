@@ -5,10 +5,10 @@
  * @brief Breadth-First Search (BFS) and Depth-First Search (DFS) graph traversal algorithms.
  */
 
-#include <vector>
-#include <queue>
 #include <cstddef>
+#include <queue>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -18,6 +18,7 @@ namespace psl {
  * @param source Starting vertex index (0-based).
  * @return Vector of shortest distances from source to each vertex (-1 if unreachable).
  * @throws std::out_of_range If source is not in [0, adj.size() - 1].
+ * @note Neighbors outside [0, V) are ignored.
  * @complexity O(V + E)
  */
 [[nodiscard]] inline std::vector<int> bfs(const std::vector<std::vector<int>>& adj, int source) {
@@ -52,6 +53,7 @@ namespace psl {
  * @param source Starting vertex index (0-based).
  * @return Vector of vertex indices in the order they were first visited.
  * @throws std::out_of_range If source is not in [0, adj.size() - 1].
+ * @note Neighbors outside [0, V) are ignored.
  * @complexity O(V + E)
  */
 [[nodiscard]] inline std::vector<int> dfs(const std::vector<std::vector<int>>& adj, int source) {

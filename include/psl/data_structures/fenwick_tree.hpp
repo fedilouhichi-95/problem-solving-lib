@@ -5,9 +5,9 @@
  * @brief Binary Indexed Tree (Fenwick Tree) implementation for point updates and prefix sums.
  */
 
-#include <vector>
 #include <cstddef>
 #include <stdexcept>
+#include <vector>
 
 namespace psl {
 
@@ -16,14 +16,13 @@ namespace psl {
  * @brief 0-indexed Fenwick Tree (Binary Indexed Tree) operating on 64-bit integers.
  */
 class FenwickTree {
-public:
+  public:
     /**
      * @brief Constructs an empty FenwickTree of size n (all elements initialized to 0).
      * @param n Size of the array.
      * @complexity O(n)
      */
-    explicit FenwickTree(std::size_t n)
-        : n_(n), tree_(n + 1, 0) {}
+    explicit FenwickTree(std::size_t n) : n_(n), tree_(n + 1, 0) {}
 
     /**
      * @brief Constructs a FenwickTree from an initial vector in O(n) time.
@@ -34,7 +33,9 @@ public:
         : n_(data.size()), tree_(data.size() + 1, 0) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[i + 1] += data[i];
-            std::size_t parent = (i + 1) + ((i + 1) & -(i + 1));
+            const std::size_t idx = i + 1;
+            const std::size_t lowbit = idx & (~idx + 1);
+            std::size_t parent = idx + lowbit;
             if (parent <= n_) {
                 tree_[parent] += tree_[i + 1];
             }
@@ -52,7 +53,7 @@ public:
         if (idx < 0 || static_cast<std::size_t>(idx) >= n_) {
             throw std::out_of_range("FenwickTree::update - Index out of bounds");
         }
-        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i <= n_; i += i & -i) {
+        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i <= n_; i += i & (~i + 1)) {
             tree_[i] += delta;
         }
     }
@@ -69,7 +70,7 @@ public:
             throw std::out_of_range("FenwickTree::prefix_sum - Index out of bounds");
         }
         long long sum = 0;
-        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i > 0; i -= i & -i) {
+        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i > 0; i -= i & (~i + 1)) {
             sum += tree_[i];
         }
         return sum;
@@ -101,11 +102,9 @@ public:
      * @return Number of elements.
      * @complexity O(1)
      */
-    [[nodiscard]] std::size_t size() const noexcept {
-        return n_;
-    }
+    [[nodiscard]] std::size_t size() const noexcept { return n_; }
 
-private:
+  private:
     std::size_t n_;
     std::vector<long long> tree_;
 };

@@ -5,9 +5,9 @@
  * @brief Common competitive programming type aliases and shortcuts.
  */
 
-#include <vector>
-#include <utility>
 #include <cstdint>
+#include <utility>
+#include <vector>
 
 namespace psl {
 

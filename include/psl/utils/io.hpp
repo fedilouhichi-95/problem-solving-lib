@@ -5,10 +5,11 @@
  * @brief Fast I/O helpers and stream insertion operators for standard C++ containers.
  */
 
+#include <cstddef>
 #include <iostream>
-#include <vector>
-#include <utility>
 #include <map>
+#include <utility>
+#include <vector>
 
 namespace psl {
 
@@ -22,25 +23,21 @@ inline void fast_io() {
 
 } // namespace psl
 
-// Stream insertion operator overload for std::pair
-template <typename A, typename B>
-std::ostream& operator<<(std::ostream& os, const std::pair<A, B>& p);
-
-// Stream insertion operator overload for std::vector
-template <typename T>
-std::ostream& operator<<(std::ostream& os, const std::vector<T>& v);
-
-// Stream insertion operator overload for std::map
-template <typename K, typename V>
-std::ostream& operator<<(std::ostream& os, const std::map<K, V>& m);
-
+#ifndef PSL_DISABLE_STREAM_OPERATORS
+/**
+ * @brief Streams a pair as `(first, second)`.
+ * @complexity O(1)
+ */
 template <typename A, typename B>
 std::ostream& operator<<(std::ostream& os, const std::pair<A, B>& p) {
     return os << '(' << p.first << ", " << p.second << ')';
 }
 
-template <typename T>
-std::ostream& operator<<(std::ostream& os, const std::vector<T>& v) {
+/**
+ * @brief Streams a vector as `[a, b, c]`.
+ * @complexity O(n)
+ */
+template <typename T> std::ostream& operator<<(std::ostream& os, const std::vector<T>& v) {
     os << '[';
     for (std::size_t i = 0; i < v.size(); ++i) {
         os << v[i];
@@ -51,6 +48,10 @@ std::ostream& operator<<(std::ostream& os, const std::vector<T>& v) {
     return os << ']';
 }
 
+/**
+ * @brief Streams a map as `{k1: v1, k2: v2}`.
+ * @complexity O(n)
+ */
 template <typename K, typename V>
 std::ostream& operator<<(std::ostream& os, const std::map<K, V>& m) {
     os << '{';
@@ -64,3 +65,4 @@ std::ostream& operator<<(std::ostream& os, const std::map<K, V>& m) {
     }
     return os << '}';
 }
+#endif // PSL_DISABLE_STREAM_OPERATORS

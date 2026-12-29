@@ -17,14 +17,22 @@ add_executable(psl_tests
     test_mst.cpp
     test_math.cpp
     test_string.cpp
+    test_io.cpp
+    test_master.cpp
+    test_property.cpp
+    test_lca.cpp
+    test_shortest_paths.cpp
+    test_flow.cpp
+    test_suffix_array.cpp
+    test_suffix_automaton.cpp
+    test_geometry.cpp
 )
 
 target_link_libraries(psl_tests PRIVATE psl::psl Catch2::Catch2WithMain)
+psl_enable_warnings(psl_tests)
 
-if(MSVC)
-    target_compile_options(psl_tests PRIVATE /W4 /WX)
-else()
-    target_compile_options(psl_tests PRIVATE -Wall -Wextra -Werror)
+if(PSL_TEST_NO_INT128)
+    target_compile_definitions(psl_tests PRIVATE PSL_NO_INT128)
 endif()
 
 include(Catch)

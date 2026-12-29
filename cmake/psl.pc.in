@@ -1,0 +1,7 @@
+prefix=${pcfiledir}/../..
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+
+Name: psl
+Description: Header-only C++17 Problem Solving Library
+Version: @PROJECT_VERSION@
+Cflags: -I${includedir}
