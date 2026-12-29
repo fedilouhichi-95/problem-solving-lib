@@ -114,11 +114,12 @@ template <typename T, typename Merge = std::plus<T>> class SegmentTree {
 
         for (; left < right; left >>= 1, right >>= 1) {
             if (left & 1) {
-                res_left = merge_op_(res_left, tree_[left++]);
+                res_left = merge_op_(res_left, tree_.at(left));
+                ++left;
             }
             if (right & 1) {
                 --right;
-                res_right = merge_op_(tree_[right], res_right);
+                res_right = merge_op_(tree_.at(right), res_right);
             }
         }
         return merge_op_(res_left, res_right);
