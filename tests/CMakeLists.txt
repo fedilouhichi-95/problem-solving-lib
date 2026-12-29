@@ -20,6 +20,12 @@ add_executable(psl_tests
     test_io.cpp
     test_master.cpp
     test_property.cpp
+    test_lca.cpp
+    test_shortest_paths.cpp
+    test_flow.cpp
+    test_suffix_array.cpp
+    test_suffix_automaton.cpp
+    test_geometry.cpp
 )
 
 target_link_libraries(psl_tests PRIVATE psl::psl Catch2::Catch2WithMain)

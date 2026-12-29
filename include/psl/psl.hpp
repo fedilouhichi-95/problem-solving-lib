@@ -7,9 +7,11 @@
  * Including this single header grants access to all psl modules:
  * - Utilities (type shortcuts, constants, fast I/O, debugging)
  * - Data Structures (UnionFind, SegmentTree, FenwickTree, SparseTable)
- * - Graph Algorithms (BFS, DFS, Dijkstra, Kruskal MST, Topological Sort)
+ * - Graph Algorithms (BFS, DFS, Dijkstra, Kruskal MST, Topological Sort, LCA,
+ *   Bellman-Ford, Floyd-Warshall, Dinic max-flow)
  * - Math & Number Theory (GCD/LCM, ModPow, Sieve, Prime Factorization, ModInverse, Combinatorics)
- * - String Algorithms (KMP, Z-Function)
+ * - String Algorithms (KMP, Z-Function, Suffix Array/LCP, Suffix Automaton)
+ * - Geometry (Point, cross/dot, convex hull, polygon area)
  */
 
 // ============================================================================
@@ -35,6 +37,10 @@
 #include <psl/graph/dijkstra.hpp>
 #include <psl/graph/mst.hpp>
 #include <psl/graph/topo_sort.hpp>
+#include <psl/graph/lca.hpp>
+#include <psl/graph/bellman_ford.hpp>
+#include <psl/graph/floyd_warshall.hpp>
+#include <psl/graph/dinic.hpp>
 
 // ============================================================================
 // 4. MATHEMATICS & NUMBER THEORY
@@ -47,9 +53,10 @@
 // ============================================================================
 #include <psl/string/kmp.hpp>
 #include <psl/string/z_function.hpp>
+#include <psl/string/suffix_array.hpp>
+#include <psl/string/suffix_automaton.hpp>
 
-namespace psl {
-
-// Core namespace for Problem Solving Library (psl)
-
-} // namespace psl
+// ============================================================================
+// 6. GEOMETRY
+// ============================================================================
+#include <psl/geometry/geometry.hpp>
