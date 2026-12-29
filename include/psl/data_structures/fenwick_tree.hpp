@@ -33,7 +33,9 @@ class FenwickTree {
         : n_(data.size()), tree_(data.size() + 1, 0) {
         for (std::size_t i = 0; i < n_; ++i) {
             tree_[i + 1] += data[i];
-            std::size_t parent = (i + 1) + ((i + 1) & -(i + 1));
+            const std::size_t idx = i + 1;
+            const std::size_t lowbit = idx & (~idx + 1);
+            std::size_t parent = idx + lowbit;
             if (parent <= n_) {
                 tree_[parent] += tree_[i + 1];
             }
@@ -51,7 +53,7 @@ class FenwickTree {
         if (idx < 0 || static_cast<std::size_t>(idx) >= n_) {
             throw std::out_of_range("FenwickTree::update - Index out of bounds");
         }
-        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i <= n_; i += i & -i) {
+        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i <= n_; i += i & (~i + 1)) {
             tree_[i] += delta;
         }
     }
@@ -68,7 +70,7 @@ class FenwickTree {
             throw std::out_of_range("FenwickTree::prefix_sum - Index out of bounds");
         }
         long long sum = 0;
-        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i > 0; i -= i & -i) {
+        for (std::size_t i = static_cast<std::size_t>(idx) + 1; i > 0; i -= i & (~i + 1)) {
             sum += tree_[i];
         }
         return sum;

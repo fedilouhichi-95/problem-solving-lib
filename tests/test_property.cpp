@@ -2,6 +2,7 @@
 #include <catch2/catch_test_macros.hpp>
 #include <functional>
 #include <limits>
+#include <numeric>
 #include <psl/data_structures/fenwick_tree.hpp>
 #include <psl/data_structures/segment_tree.hpp>
 #include <psl/data_structures/sparse_table.hpp>
@@ -15,34 +16,6 @@
 #include <vector>
 
 namespace {
-
-long long brute_reference_dijkstra(const std::vector<std::vector<std::pair<int, long long>>>& adj,
-                                   int source) {
-    const int n = static_cast<int>(adj.size());
-    std::vector<long long> dist(static_cast<std::size_t>(n), psl::INF);
-    std::vector<bool> used(static_cast<std::size_t>(n), false);
-    dist[static_cast<std::size_t>(source)] = 0;
-    for (int it = 0; it < n; ++it) {
-        int u = -1;
-        for (int i = 0; i < n; ++i) {
-            if (!used[static_cast<std::size_t>(i)] &&
-                (u == -1 ||
-                 dist[static_cast<std::size_t>(i)] < dist[static_cast<std::size_t>(u)])) {
-                u = i;
-            }
-        }
-        if (u == -1 || dist[static_cast<std::size_t>(u)] == psl::INF) {
-            break;
-        }
-        used[static_cast<std::size_t>(u)] = true;
-        for (const auto& [v, w] : adj[static_cast<std::size_t>(u)]) {
-            if (dist[static_cast<std::size_t>(u)] + w < dist[static_cast<std::size_t>(v)]) {
-                dist[static_cast<std::size_t>(v)] = dist[static_cast<std::size_t>(u)] + w;
-            }
-        }
-    }
-    return dist[static_cast<std::size_t>(source)];
-}
 
 std::vector<int> brute_kmp(const std::string& text, const std::string& pattern) {
     std::vector<int> result;
@@ -163,7 +136,6 @@ TEST_CASE("Property tests for Dijkstra and KMP", "[property]") {
         }
         auto actual = psl::dijkstra(adj, source);
         REQUIRE(actual == expected);
-        (void)brute_reference_dijkstra;
     }
 
     std::uniform_int_distribution<int> char_dist(0, 1);
