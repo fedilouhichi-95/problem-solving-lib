@@ -33,9 +33,10 @@ struct Edge {
  * @brief Container for Minimum Spanning Tree computation output.
  */
 struct MSTResult {
-    long long total_weight{0};
-    std::vector<Edge> edges;
-    bool is_connected{false};
+    long long total_weight{0}; ///< Sum of weights of selected edges.
+    std::vector<Edge> edges;   ///< Edges selected for the minimum spanning forest.
+    bool is_connected{
+        false}; ///< True if all vertices are in one component (always true for n == 0).
 };
 
 /**

@@ -12,6 +12,9 @@
  * - Math & Number Theory (GCD/LCM, ModPow, Sieve, Prime Factorization, ModInverse, Combinatorics)
  * - String Algorithms (KMP, Z-Function, Suffix Array/LCP, Suffix Automaton)
  * - Geometry (Point, cross/dot, convex hull, polygon area)
+ *
+ * @namespace psl
+ * @brief Problem Solving Library: header-only algorithms and data structures.
  */
 
 // ============================================================================
