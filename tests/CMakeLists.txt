@@ -23,17 +23,11 @@ add_executable(psl_tests
 )
 
 target_link_libraries(psl_tests PRIVATE psl::psl Catch2::Catch2WithMain)
+psl_enable_warnings(psl_tests)
 
-if(MSVC)
-    target_compile_options(psl_tests PRIVATE /W4 /WX)
-else()
-    target_compile_options(psl_tests PRIVATE -Wall -Wextra -Werror)
+if(PSL_TEST_NO_INT128)
+    target_compile_definitions(psl_tests PRIVATE PSL_NO_INT128)
 endif()
 
 include(Catch)
 catch_discover_tests(psl_tests)
-
-option(PSL_TEST_NO_INT128 "Force portable mul_mod fallback in tests" OFF)
-if(PSL_TEST_NO_INT128)
-    target_compile_definitions(psl_tests PRIVATE PSL_NO_INT128)
-endif()
