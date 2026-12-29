@@ -133,6 +133,9 @@ public:
 
 private:
     void build() {
+        if (n_ == 0) {
+            return;
+        }
         for (std::size_t i = n_ - 1; i > 0; --i) {
             tree_[i] = merge_op_(tree_[2 * i], tree_[2 * i + 1]);
         }
