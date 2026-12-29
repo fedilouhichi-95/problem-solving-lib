@@ -14,6 +14,10 @@
 
 namespace psl {
 
+#if defined(__SIZEOF_INT128__) && !defined(PSL_NO_INT128)
+__extension__ using psl_int128 = __int128;
+#endif
+
 /**
  * @brief Computes the greatest common divisor of two integers.
  * @tparam T Integer type.
@@ -62,7 +66,7 @@ template <typename T>
     b %= mod;
     if (b < 0) b += mod;
 #if defined(__SIZEOF_INT128__) && !defined(PSL_NO_INT128)
-    return static_cast<long long>((static_cast<__int128>(a) * b) % mod);
+    return static_cast<long long>((static_cast<psl_int128>(a) * b) % mod);
 #else
     const unsigned long long um = static_cast<unsigned long long>(mod);
     unsigned long long ua = static_cast<unsigned long long>(a);

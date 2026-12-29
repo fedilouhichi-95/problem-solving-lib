@@ -43,8 +43,7 @@ namespace psl {
         }
     }
 
-    constexpr long long INF = psl::INF;
-    std::vector<long long> dist(n, INF);
+    std::vector<long long> dist(n, psl::INF);
 
     using Element = std::pair<long long, int>; // (distance, vertex)
     std::priority_queue<Element, std::vector<Element>, std::greater<Element>> pq;
@@ -62,7 +61,7 @@ namespace psl {
 
         for (const auto& [v, weight] : adj[u]) {
             if (v >= 0 && static_cast<std::size_t>(v) < n) {
-                if (weight >= INF - d) {
+                if (weight >= psl::INF - d) {
                     continue;
                 }
                 const long long nd = d + weight;

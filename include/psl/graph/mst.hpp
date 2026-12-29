@@ -59,14 +59,14 @@ struct MSTResult {
     }
 
     std::sort(edges.begin(), edges.end());
-    UnionFind dsu(static_cast<std::size_t>(n));
+    UnionFind uf(static_cast<std::size_t>(n));
 
     MSTResult result;
     result.edges.reserve(static_cast<std::size_t>(n - 1));
 
     for (const auto& edge : edges) {
         if (edge.u >= 0 && edge.u < n && edge.v >= 0 && edge.v < n) {
-            if (dsu.unite(edge.u, edge.v)) {
+            if (uf.unite(edge.u, edge.v)) {
                 result.total_weight += edge.weight;
                 result.edges.push_back(edge);
                 if (result.edges.size() == static_cast<std::size_t>(n - 1)) {
