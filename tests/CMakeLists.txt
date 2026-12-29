@@ -29,3 +29,8 @@ endif()
 
 include(Catch)
 catch_discover_tests(psl_tests)
+
+option(PSL_TEST_NO_INT128 "Force portable mul_mod fallback in tests" OFF)
+if(PSL_TEST_NO_INT128)
+    target_compile_definitions(psl_tests PRIVATE PSL_NO_INT128)
+endif()

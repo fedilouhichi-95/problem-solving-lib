@@ -23,15 +23,23 @@ public:
      * @brief Constructs Combinatorics precalculation tables up to max_n.
      * @param max_n Maximum value of n for queries.
      * @param mod Prime modulo (default MOD = 1,000,000,007).
-     * @throws std::invalid_argument If max_n < 0.
-     * @complexity O(N log mod)
+     * @throws std::invalid_argument If max_n < 0, mod <= 0, or max_n >= mod.
+     * @complexity O(N + log mod)
      */
     explicit Combinatorics(int max_n, long long mod = MOD)
-        : max_n_(max_n), mod_(mod), fact_(max_n + 1), inv_fact_(max_n + 1) {
+        : max_n_(max_n), mod_(mod) {
         if (max_n < 0) {
             throw std::invalid_argument("Combinatorics - max_n must be non-negative");
         }
-        fact_[0] = 1;
+        if (mod <= 0) {
+            throw std::invalid_argument("Combinatorics - Modulo must be positive");
+        }
+        if (static_cast<long long>(max_n) >= mod) {
+            throw std::invalid_argument("Combinatorics - max_n must be less than mod");
+        }
+        fact_.resize(static_cast<std::size_t>(max_n) + 1);
+        inv_fact_.resize(static_cast<std::size_t>(max_n) + 1);
+        fact_[0] = 1 % mod_;
         for (int i = 1; i <= max_n; ++i) {
             fact_[i] = mul_mod(fact_[i - 1], i, mod_);
         }
