@@ -9,6 +9,7 @@
 #include <vector>
 #include <algorithm>
 #include <cstddef>
+#include <stdexcept>
 
 namespace psl {
 
@@ -42,12 +43,18 @@ struct MSTResult {
 /**
  * @brief Computes the Minimum Spanning Tree (MST) using Kruskal's algorithm.
  * @param n Number of vertices (0 to n - 1).
- * @param edges Vector of undirected graph edges.
+ * @param edges Vector of undirected graph edges. Edges with endpoints outside [0, n) are ignored.
  * @return MSTResult containing total weight, selected MST edges, and connectivity status.
+ *         For n == 0, the result is {0, {}, true}.
+ * @throws std::invalid_argument If n < 0.
+ * @note Negative edge weights are allowed. Self-loops are ignored.
  * @complexity O(E log E)
  */
 [[nodiscard]] inline MSTResult kruskal_mst(int n, std::vector<Edge> edges) {
-    if (n <= 0) {
+    if (n < 0) {
+        throw std::invalid_argument("kruskal_mst - Number of vertices must be non-negative");
+    }
+    if (n == 0) {
         return {0, {}, true};
     }
 

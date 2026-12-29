@@ -16,6 +16,7 @@ namespace psl {
  * @brief Computes a topological sorting of a Directed Acyclic Graph (DAG) using Kahn's algorithm.
  * @param adj Adjacency list where adj[u] contains the outgoing neighbors of vertex u.
  * @return std::optional<std::vector<int>> with vertex ordering, or std::nullopt if a cycle is detected.
+ * @note Neighbors outside [0, V) are ignored.
  * @complexity O(V + E)
  */
 [[nodiscard]] inline std::optional<std::vector<int>> topo_sort(const std::vector<std::vector<int>>& adj) {
