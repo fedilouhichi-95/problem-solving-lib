@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Cache Catch2
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/_deps
           key: ${{ runner.os }}-${{ matrix.compiler }}-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
@@ -62,7 +62,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Cache Catch2
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/_deps
           key: ${{ runner.os }}-asan-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
@@ -92,7 +92,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Cache Catch2
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/_deps
           key: ${{ runner.os }}-no-int128-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
@@ -157,7 +157,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Cache Catch2
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: build/_deps
           key: ${{ runner.os }}-coverage-catch2-3.5.2-${{ hashFiles('tests/CMakeLists.txt') }}
