@@ -16,6 +16,8 @@
   Une bibliothèque C++17 <strong>header-only</strong>, testée et documentée, pour la résolution de problèmes algorithmiques — programmation compétitive, entretiens techniques, LeetCode, Codeforces, AtCoder.
 </p>
 
+> **English summary** — `psl` is a header-only C++17 library of algorithms and data structures for competitive programming and technical interviews: tested with Catch2, benchmarked, documented with Doxygen, and released under MIT. The full documentation is in French; see [API reference](#-référence-api) and [online docs](https://fedilouhichi-95.github.io/problem-solving-lib/).
+
 <p align="center">
   <a href="#-pourquoi-psl">Pourquoi psl</a> ·
   <a href="#-installation">Installation</a> ·
